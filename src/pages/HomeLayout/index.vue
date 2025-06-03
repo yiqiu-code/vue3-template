@@ -69,7 +69,7 @@
 import { useUserStore } from "@/stores/modules/user";
 import { useRouter } from "vue-router";
 import { ArrowDown, SwitchButton } from "@element-plus/icons-vue";
-import BaseMenu from "@/components/BaseMenu/index.vue";
+import BaseMenu from "./components/BaseMenu/index.vue";
 
 const userStore = useUserStore();
 const router = useRouter();
