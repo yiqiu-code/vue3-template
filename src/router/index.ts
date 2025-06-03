@@ -7,56 +7,27 @@ import { getAccessToken } from "@/utils";
 const routes = [
   {
     path: "/",
-    name: "Index",
-    component: () => import("@/pages/HomePage/index.vue"),
+    name: "Home",
+    component: () => import("@/pages/HomeLayout/index.vue"),
+    children: [
+      {
+        path: "",
+        name: "Template",
+        component: () => import("@/pages/HomeLayout/pages/Template/index.vue"),
+      },
+      {
+        path: "template",
+        name: "Template",
+        component: () => import("@/pages/HomeLayout/pages/Template/index.vue"),
+      }
+    ]
   },
   {
     path: "/login",
     name: "Login",
     component: () => import("@/pages/LoginPage/index.vue"),
   },
-  {
-    path: "/home",
-    name: "Home",
-    component: () => import("@/pages/HomeLayout/index.vue"),
-    children: [
-      {
-        path: "",
-        name: "Dashboard",
-        component: () => import("@/pages/HomeLayout/pages/Dashboard/index.vue"),
-      },
-      {
-        path: "dashboard",
-        name: "DashboardPage",
-        component: () => import("@/pages/HomeLayout/pages/Dashboard/index.vue"),
-      },
-      {
-        path: "form-designer",
-        name: "FormDesigner",
-        component: () => import("@/pages/HomeLayout/pages/FormDesigner/index.vue"),
-      },
-      {
-        path: "form-management",
-        name: "FormManagement",
-        component: () => import("@/pages/HomeLayout/pages/FormManagement/index.vue"),
-      },
-      {
-        path: "template-center",
-        name: "TemplateCenter",
-        component: () => import("@/pages/HomeLayout/pages/TemplateCenter/index.vue"),
-      },
-      {
-        path: "data-management",
-        name: "DataManagement",
-        component: () => import("@/pages/HomeLayout/pages/DataManagement/index.vue"),
-      },
-      {
-        path: "code-generator",
-        name: "CodeGenerator",
-        component: () => import("@/pages/HomeLayout/pages/CodeGenerator/index.vue"),
-      }
-    ]
-  },
+ 
   {
     path: "/404",
     name: "NotFound",
@@ -84,12 +55,7 @@ router.beforeEach(async (to, from, next) => {
     // 已登录用户
     if (to.path === "/login") {
       // 已登录用户访问登录页，重定向到首页
-      next({ name: "Home" });
-      NProgress.done();
-      return;
-    }
-    if(to.path === '/') {
-      next({ name: "Home" });
+      next("/");
       NProgress.done();
       return;
     }
@@ -103,10 +69,6 @@ router.beforeEach(async (to, from, next) => {
       next();
       return;
     } else {
-      if(to.path == '/'){
-        next();
-        return;
-      }
       // 非白名单页面重定向到登录页
       next({ name: "Login" });
       NProgress.done();

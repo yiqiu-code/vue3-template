@@ -27,11 +27,6 @@
 import { computed, ref } from 'vue'
 import {
   House,
-  Edit,
-  Document,
-  Star,
-  DataAnalysis,
-  Download,
 } from '@element-plus/icons-vue'
 import {useRouter,useRoute} from 'vue-router'
 const router = useRouter()
@@ -40,45 +35,10 @@ const route = useRoute()
 const menuItems = ref([
   {
     index: '1',
-    title: '仪表盘',
+    title: '模版',
     icon: House,
-    path: '/dashboard',
-    description: '数据概览和统计'
-  },
-  {
-    index: '2',
-    title: '表单设计器',
-    icon: Edit,
-    path: '/form-designer',
-    description: '拖拽式表单设计'
-  },
-  {
-    index: '3',
-    title: '表单管理',
-    icon: Document,
-    path: '/form-management',
-    description: '管理我的表单'
-  },
-  {
-    index: '4',
-    title: '模板中心',
-    icon: Star,
-    path: '/template-center',
-    description: '表单模板库'
-  },
-  {
-    index: '5',
-    title: '数据管理',
-    icon: DataAnalysis,
-    path: '/data-management',
-    description: '表单数据查看'
-  },
-  {
-    index: '6',
-    title: '代码生成',
-    icon: Download,
-    path: '/code-generator',
-    description: '导出Vue3代码'
+    path: '/template',
+    description: '模版介绍'
   }
 ])
 
@@ -87,14 +47,9 @@ const activeIndex = computed(() => {
   // 获取当前路由的子路径部分
   let currentPath = route.path
   
-  // 如果是 /home 根路径，默认为 dashboard
-  if (currentPath === '/home') {
-    currentPath = '/dashboard'
-  } else if (currentPath.startsWith('/home/')) {
-    // 提取 /home/ 后面的部分
-    currentPath = currentPath.replace('/home', '')
-  }
-  
+  if (currentPath === '/') {
+    currentPath = '/template'
+  } 
   return menuItems.value.find(item => item.path === currentPath)?.index
 })
 
@@ -104,7 +59,7 @@ const handleSelect = (index: string) => {
   if (selectedItem) {
     console.log('选中菜单:', selectedItem.title, selectedItem.path)
     // 这里可以添加路由跳转逻辑
-    router.push("/home"+selectedItem.path)
+    router.push(selectedItem.path)
   }
 }
 </script>

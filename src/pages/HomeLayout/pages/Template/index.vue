@@ -1,6 +1,6 @@
 <template>
     <div>
-        表单设计器
+        主要
     </div>
 </template>
 
