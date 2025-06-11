@@ -21,7 +21,12 @@ const routes = [
     component: () => import("@/pages/HomeLayout/index.vue"),
     children: [
       {
-        path: '/template',
+        path: '',
+        name: 'Template',
+        component: () => import('@/pages/HomeLayout/pages/Template/index.vue'),
+      },
+      {
+        path: 'template',
         name: 'Template',
         component: () => import('@/pages/HomeLayout/pages/Template/index.vue'),
       }
