@@ -7,27 +7,26 @@ import { getAccessToken } from "@/utils";
 const routes = [
   {
     path: "/",
-    name: "Home",
-    component: () => import("@/pages/HomeLayout/index.vue"),
-    children: [
-      {
-        path: "",
-        name: "Template",
-        component: () => import("@/pages/HomeLayout/pages/Template/index.vue"),
-      },
-      {
-        path: "template",
-        name: "Template",
-        component: () => import("@/pages/HomeLayout/pages/Template/index.vue"),
-      }
-    ]
+    name: "Index",
+    component: () => import("@/pages/HomePage/index.vue"),
   },
   {
     path: "/login",
     name: "Login",
     component: () => import("@/pages/LoginPage/index.vue"),
   },
- 
+  {
+    path: "/home",
+    name: "Home",
+    component: () => import("@/pages/HomeLayout/index.vue"),
+    children: [
+      {
+        path: '/template',
+        name: 'Template',
+        component: () => import('@/pages/HomeLayout/pages/Template/index.vue'),
+      }
+    ]
+  },
   {
     path: "/404",
     name: "NotFound",
@@ -55,7 +54,12 @@ router.beforeEach(async (to, from, next) => {
     // 已登录用户
     if (to.path === "/login") {
       // 已登录用户访问登录页，重定向到首页
-      next("/");
+      next({ name: "Home" });
+      NProgress.done();
+      return;
+    }
+    if(to.path === '/') {
+      next({ name: "Home" });
       NProgress.done();
       return;
     }
@@ -69,6 +73,10 @@ router.beforeEach(async (to, from, next) => {
       next();
       return;
     } else {
+      if(to.path == '/'){
+        next();
+        return;
+      }
       // 非白名单页面重定向到登录页
       next({ name: "Login" });
       NProgress.done();
