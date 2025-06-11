@@ -20,41 +20,12 @@ const routes = [
     name: "Home",
     component: () => import("@/pages/HomeLayout/index.vue"),
     children: [
-      {
-        path: "",
-        name: "Dashboard",
-        component: () => import("@/pages/HomeLayout/pages/Dashboard/index.vue"),
-      },
-      {
-        path: "dashboard",
-        name: "DashboardPage",
-        component: () => import("@/pages/HomeLayout/pages/Dashboard/index.vue"),
-      },
-      {
-        path: "form-designer",
-        name: "FormDesigner",
-        component: () => import("@/pages/HomeLayout/pages/FormDesigner/index.vue"),
-      },
-      {
-        path: "form-management",
-        name: "FormManagement",
-        component: () => import("@/pages/HomeLayout/pages/FormManagement/index.vue"),
-      },
-      {
-        path: "template-center",
-        name: "TemplateCenter",
-        component: () => import("@/pages/HomeLayout/pages/TemplateCenter/index.vue"),
-      },
-      {
-        path: "data-management",
-        name: "DataManagement",
-        component: () => import("@/pages/HomeLayout/pages/DataManagement/index.vue"),
-      },
-      {
-        path: "code-generator",
-        name: "CodeGenerator",
-        component: () => import("@/pages/HomeLayout/pages/CodeGenerator/index.vue"),
-      }
+   {
+    path:'template',
+    name:'Template',
+    component: () => import("@/pages/HomeLayout/pages/Template/index.vue"),
+
+   }
     ]
   },
   {
