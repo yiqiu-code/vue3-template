@@ -7,7 +7,7 @@
           <h5 class="h-[64px] flex justify-center items-center">标题logo位置</h5>
           <!-- 菜单 -->
           <BaseMenu></BaseMenu>
-          <div class="p-4 border-t border-gray-200">
+          <!-- <div class="p-4 border-t border-gray-200">
             <div class="bg-blue-50 rounded-lg p-3">
               <div class="flex text-sm items-center space-x-2">
                 用户名：
@@ -17,7 +17,7 @@
                 邮箱：<span :title="userStore.userInfo?.email">{{ userStore.userInfo?.email }}</span>
               </div>
             </div>
-          </div>
+          </div> -->
         </div>
       </el-aside>
 

@@ -78,7 +78,8 @@ router.beforeEach(async (to, from, next) => {
         return;
       }
       // 非白名单页面重定向到登录页
-      next({ name: "Login" });
+      // next({ name: "Login" });
+      next()
       NProgress.done();
       return;
     }
