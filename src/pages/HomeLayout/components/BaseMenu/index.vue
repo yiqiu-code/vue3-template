@@ -35,7 +35,7 @@ const route = useRoute()
 const menuItems = ref([
   {
     index: '1',
-    title: '仪表盘',
+    title: '模版',
     icon: House,
     path: '/template',
     description: '数据概览和统计'
@@ -63,7 +63,7 @@ const handleSelect = (index: string) => {
   if (selectedItem) {
     console.log('选中菜单:', selectedItem.title, selectedItem.path)
     // 这里可以添加路由跳转逻辑
-    router.push("/home"+selectedItem.path)
+    router.push(selectedItem.path)
   }
 }
 </script>

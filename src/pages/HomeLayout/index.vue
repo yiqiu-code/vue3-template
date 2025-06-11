@@ -4,7 +4,7 @@
       <!-- 左侧边栏 -->
       <el-aside width="200px" class="bg-gray-50 border-r border-gray-200">
         <div class="h-full flex flex-col">
-          <h5 class="h-[64px] flex justify-center items-center">AUTO FORM</h5>
+          <h5 class="h-[64px] flex justify-center items-center">标题logo位置</h5>
           <!-- 菜单 -->
           <BaseMenu></BaseMenu>
           <div class="p-4 border-t border-gray-200">
@@ -69,7 +69,7 @@
 import { useUserStore } from "@/stores/modules/user";
 import { useRouter } from "vue-router";
 import { ArrowDown, SwitchButton } from "@element-plus/icons-vue";
-import BaseMenu from "@/components/BaseMenu/index.vue";
+import BaseMenu from "./components/BaseMenu/index.vue";
 
 const userStore = useUserStore();
 const router = useRouter();
