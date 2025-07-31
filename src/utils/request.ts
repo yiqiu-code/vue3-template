@@ -22,6 +22,9 @@ let failedQueue: Array<{
   reject: (reason?: any) => void; // 请求失败时的回调函数
 }> = [];
 
+// 添加标志防止重复登出
+let isLoggingOut = false;
+
 // 处理队列中等待的请求函数
 const processQueue = (error: any, token: string | null = null) => {
   // 遍历队列中的所有请求
@@ -36,6 +39,28 @@ const processQueue = (error: any, token: string | null = null) => {
   failedQueue = []; // 清空请求队列
 };
 
+// 强制登出函数（不发送HTTP请求）
+const forceLogout = () => {
+  if (isLoggingOut) return; // 防止重复登出
+  isLoggingOut = true;
+  
+  try {
+    // 清除本地状态
+    clearTokens();
+    const userStore = useUserStore();
+    // 直接清除状态，不调用 logout 方法（避免HTTP请求）
+    userStore.userInfo = null;
+    userStore.accessToken = "";
+    
+    // 跳转到登录页面
+    if (router.currentRoute.value.path !== "/login") {
+      router.push("/login");
+    }
+  } finally {
+    isLoggingOut = false;
+  }
+};
+
 // 刷新 token 的异步函数
 const refreshToken = async (): Promise<string> => {
   try {
@@ -47,6 +72,12 @@ const refreshToken = async (): Promise<string> => {
     });
 
     const response = await refreshAxios.post("/refresh-token");
+    
+    // 检查响应数据结构
+    if (!response.data || !response.data.data || !response.data.data.accessToken) {
+      throw new Error("刷新token响应数据格式错误");
+    }
+    
     // 从响应中提取新的 accessToken
     const { accessToken } = response.data.data;
     // refreshToken 作为 HttpOnly Cookie 由后端管理，前端无需处理
@@ -59,14 +90,13 @@ const refreshToken = async (): Promise<string> => {
     // 返回新的 accessToken
     return accessToken;
   } catch (error) {
-    // 刷新失败时的处理：清除所有 token 并跳转到登录页
-    clearTokens(); // 清除本地存储的 accessToken
-    const userStore = useUserStore();
-    userStore.logout(); // 调用 store 的登出方法
-    router.push("/login"); // 跳转到登录页面
+    console.error("刷新token失败:", error);
+    // 刷新失败时强制登出（不发送HTTP请求）
+    forceLogout();
     throw error; // 重新抛出错误
   }
 };
+
 // 配置请求拦截器：在每个请求发送前执行
 request.interceptors.request.use(
   (config) => {
@@ -93,11 +123,13 @@ request.interceptors.response.use(
   async (error) => {
     // 获取原始请求配置
     const originalRequest = error.config;
+    
     // 检查是否为 401 未授权错误，且不是重试请求，且不是刷新 token 的请求
     if (
       error.response?.status === 401 &&
       !originalRequest._retry &&
-      !originalRequest.url?.includes("refresh-token")
+      !originalRequest.url?.includes("refresh-token") &&
+      !originalRequest.url?.includes("logout") // 排除登出请求
     ) {
       // 如果当前正在刷新 token，将请求加入等待队列
       if (isRefreshing) {

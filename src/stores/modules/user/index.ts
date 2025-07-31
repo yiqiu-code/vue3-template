@@ -41,9 +41,11 @@ export const useUserStore = defineStore("user", () => {
     try {
       // 调用后端登出接口清除HttpOnly Cookie
       await postLogoutAPI();
-    notification("退出成功", "", "success");
+      notification("退出成功", "", "success");
     } catch (error) {
       console.error("登出接口调用失败:", error);
+      // 即使登出接口失败，也要清除本地状态
+      notification("退出成功", "", "success");
     } finally {
       // 无论接口是否成功，都清除本地状态
       userInfo.value = null;
@@ -52,6 +54,12 @@ export const useUserStore = defineStore("user", () => {
     }
   };
 
+  // 添加强制登出方法（不发送HTTP请求）
+  const forceLogout = () => {
+    userInfo.value = null;
+    accessToken.value = "";
+    clearTokens();
+  };
 
   return {
     // 状态
@@ -60,7 +68,8 @@ export const useUserStore = defineStore("user", () => {
     // 方法
     updateAccessToken,
     login,
-    logout
+    logout,
+    forceLogout // 新增
   };
 }, {
   persist: {

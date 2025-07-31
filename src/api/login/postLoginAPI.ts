@@ -12,6 +12,6 @@ interface TLoginResponse {
   }
 }
 const postLoginAPI = (data:TLoginForm) => {
-   return post<TLoginResponse>("/login",data)
+   return post<TLoginResponse>("/auth/login",data)
 }
 export default postLoginAPI
