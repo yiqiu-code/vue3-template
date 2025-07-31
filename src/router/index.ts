@@ -22,7 +22,7 @@ const routes = [
     children: [
       {
         path: '',
-        name: 'Template',
+        name: 'TemplateDefault',
         component: () => import('@/pages/HomeLayout/pages/Template/index.vue'),
       },
       {
@@ -49,50 +49,34 @@ const router = createRouter({
 // 路由白名单
 const whiteList = ["/login", "/404"];
 
-router.beforeEach(async (to, from, next) => {
-  // 虚拟加载进度-开始
+router.beforeEach(async (to, _, next) => {
   NProgress.start();
   
   const token = getAccessToken();
+  const isWhitelisted = whiteList.includes(to.path);
   
+  // 简化逻辑
   if (token) {
-    // 已登录用户
+    // 已登录用户访问登录页，重定向到首页
     if (to.path === "/login") {
-      // 已登录用户访问登录页，重定向到首页
       next({ name: "Home" });
-      NProgress.done();
-      return;
-    }
-    if(to.path === '/') {
+    } else if (to.path === '/') {
       next({ name: "Home" });
-      NProgress.done();
-      return;
-    }
-    // 已登录用户可以访问其他页面
-    next();
-    return;
-  } else {
-    // 未登录用户
-    if (whiteList.includes(to.path)) {
-      // 白名单页面可以访问
-      next();
-      return;
     } else {
-      if(to.path == '/'){
-        next();
-        return;
-      }
-      // 非白名单页面重定向到登录页
-      // next({ name: "Login" });
-      next()
-      NProgress.done();
-      return;
+      next();
+    }
+  } else {
+    // 未登录用户只能访问白名单页面或首页
+    if (isWhitelisted || to.path === '/') {
+      next();
+    } else {
+      next({ name: "Login" });
     }
   }
+  
+  NProgress.done();
 });
 router.afterEach(() => {
-  // 路由加载后
-
   // 虚拟加载进度-结束
   NProgress.done();
 });
