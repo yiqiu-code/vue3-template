@@ -9,7 +9,7 @@ import { ElementPlusResolver } from "unplugin-vue-components/resolvers";
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
   const isDev = command === "serve" || mode === "development";
-
+const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [
       vue(),
@@ -30,10 +30,9 @@ export default defineConfig(({ command, mode }) => {
     server: isDev
       ? {
           proxy: {
-            "/api": {
-              target: "http://localhost:3000",
+            [env.VITE_APP_BASE_API_PROXY]: {
+              target: env.VITE_APP_BASE_API,
               changeOrigin: true,
-              // rewrite: (path) => path.replace(/^\/api/, ""),
             },
           },
         }
@@ -46,6 +45,9 @@ export default defineConfig(({ command, mode }) => {
           drop_debugger: true,
         },
       },
+    },
+     define: {
+      __APP_VERSION__: JSON.stringify(process.env.npm_package_version),
     },
   };
 });

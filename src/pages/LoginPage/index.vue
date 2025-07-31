@@ -103,8 +103,8 @@ const isLogin = ref(true);
 
 // 表单数据
 const formData = reactive({
-  username: "test1",
-  password: "test123",
+  username: import.meta.env.PROD?"":'admin',
+  password: import.meta.env.PROD?"":'admin123',
   confirmPassword: "",
   email: "",
 });
