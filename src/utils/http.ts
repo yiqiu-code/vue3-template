@@ -35,10 +35,3 @@ export const del = async <T>(
   const res = await request.delete<ApiResult<T>>(url, data)
   return res.data
 }
-export const postLoginAPI = async <TLoginResponse>(
-  url: string,
-  data?: object
-) => {
-  const res = await request.post<ApiResult<TLoginResponse>>(url, data)
-  return res.data
-}
